@@ -1,15 +1,16 @@
-import { useEffect, useState } from "react";
-import { Menu, X, Phone, ArrowUpRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import crest from "@/assets/crest.png";
+import { Link } from "react-router-dom";
 
 const NAV = [
-  { label: "About", href: "#about" },
-  { label: "Academics", href: "#academics" },
-  { label: "Campus", href: "#campus" },
-  { label: "Faculty", href: "#faculty" },
-  { label: "Admissions", href: "#admissions" },
-  { label: "Contact", href: "#contact" },
+  { label: "Academics", href: "/academics" },
+  { label: "Admissions", href: "/admissions" },
+  { label: "Student Life", href: "/student-life" },
+  { label: "About", href: "/about" },
+  { label: "Journal", href: "/journal" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const SiteHeader = () => {
@@ -17,126 +18,111 @@ export const SiteHeader = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-background/75 backdrop-blur-xl border-b border-border/50 shadow-soft"
-          : "bg-transparent border-b border-transparent"
-      }`}
-    >
-      {/* Utility bar — fades on scroll */}
-      <div
-        className={`hidden md:block bg-primary text-primary-foreground/85 text-[0.7rem] tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
+    <header className="fixed top-0 inset-x-0 z-50 flex justify-center pt-6 px-6 pointer-events-none">
+      <div 
+        className={`pointer-events-auto flex items-center justify-between w-full max-w-5xl h-16 px-4 rounded-full border transition-all duration-500 shadow-2xl ${
+          scrolled 
+            ? "bg-white/90 backdrop-blur-2xl border-border/40" 
+            : "bg-white/85 backdrop-blur-xl border-white/20"
         }`}
       >
-        <div className="container-prose flex items-center justify-between py-2.5">
-          <span className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-            Admissions Open · 2026 Intake
-          </span>
-          <div className="flex items-center gap-6">
-            <span>Mon — Fri · 7:00 AM – 4:00 PM</span>
-            <a
-              href="tel:+233546848062"
-              className="inline-flex items-center gap-2 hover:text-accent transition-colors"
-            >
-              <Phone className="h-3 w-3" /> +233 546 848 062
-            </a>
-          </div>
-        </div>
-      </div>
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2 group shrink-0">
+          <img src={crest} alt="Logo" className="h-8 w-8 object-contain transition-transform group-hover:scale-110" />
+          <span className="text-primary font-sans font-bold tracking-tight text-lg hidden sm:block">RichJane</span>
+        </Link>
 
-      <div
-        className={`container-prose flex items-center justify-between transition-all duration-500 ${
-          scrolled ? "py-3" : "py-5"
-        }`}
-      >
-        <a href="#" className="flex items-center gap-3 group">
-          <div className="relative">
-            <img
-              src={crest}
-              alt="Richjane crest"
-              className={`object-contain transition-all duration-500 ${
-                scrolled ? "h-10 w-10" : "h-12 w-12"
-              }`}
-              width={48}
-              height={48}
-            />
-          </div>
-          <div className="leading-tight">
-            <div
-              className={`font-serif text-primary transition-all duration-500 ${
-                scrolled ? "text-lg" : "text-xl"
-              }`}
-            >
-              Richjane
-            </div>
-            <div className="text-[0.6rem] tracking-[0.3em] uppercase text-muted-foreground">
-              Educational Complex
-            </div>
-          </div>
-        </a>
-
-        <nav className="hidden lg:flex items-center gap-1 bg-background/40 backdrop-blur-md border border-border/50 card-rounded px-2 py-1.5 shadow-soft">
+        {/* Navigation */}
+        <nav className="hidden lg:flex items-center gap-0.5">
           {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="text-[0.78rem] tracking-wide text-foreground/75 hover:text-primary px-4 py-2 rounded-md transition-colors duration-300 hover:bg-accent/10 relative"
-            >
-              {n.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden lg:block">
-          <Button
-            asChild
-            className="shimmer group bg-primary hover:bg-primary-glow text-primary-foreground card-rounded px-5 h-11 tracking-[0.15em] uppercase text-[0.7rem] shadow-soft transition-all duration-500 hover:shadow-gold"
-          >
-            <a href="#admissions" data-magnetic="0.15" className="inline-flex items-center gap-2">
-              Begin Admission
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:rotate-45" />
-            </a>
-          </Button>
-        </div>
-
-        <button
-          aria-label="Open menu"
-          className="lg:hidden p-2 text-primary"
-          onClick={() => setOpen((s) => !s)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="lg:hidden border-t border-border/60 bg-background/95 backdrop-blur-xl animate-fade-up">
-          <div className="container-prose py-6 flex flex-col gap-5">
-            {NAV.map((n) => (
+            n.href.startsWith("/#") || n.href.startsWith("#") ? (
               <a
-                key={n.href}
+                key={n.label}
                 href={n.href}
-                onClick={() => setOpen(false)}
-                className="text-base tracking-wide text-foreground/90 hover:text-accent"
+                className={`menu-item-hover px-3 py-1.5 text-[0.72rem] font-bold transition-all rounded-full tracking-[0.12em] uppercase ${
+                  scrolled ? "text-primary/60 hover:text-primary hover:bg-primary/5" : "text-primary hover:bg-primary/5"
+                }`}
               >
                 {n.label}
               </a>
+            ) : (
+              <Link
+                key={n.label}
+                to={n.href}
+                className={`menu-item-hover px-3 py-1.5 text-[0.72rem] font-bold transition-all rounded-full tracking-[0.12em] uppercase ${
+                  scrolled ? "text-primary/60 hover:text-primary hover:bg-primary/5" : "text-primary hover:bg-primary/5"
+                }`}
+              >
+                {n.label}
+              </Link>
+            )
+          ))}
+        </nav>
+
+        {/* CTA */}
+        <div className="flex items-center gap-4 shrink-0">
+          <Button
+            asChild
+            className="group hidden md:flex bg-secondary hover:bg-secondary/90 text-white rounded-full h-12 pl-6 pr-1.5 py-1.5 text-[0.7rem] font-bold tracking-widest uppercase shadow-lg shadow-secondary/20 transition-all duration-500"
+          >
+            <a href="#admissions" className="flex items-center gap-4">
+              Apply Now
+              <span className="h-9 w-9 rounded-full bg-white/20 flex items-center justify-center transition-all duration-500 group-hover:bg-white group-hover:scale-110">
+                <ArrowUpRight className="h-4 w-4 text-white transition-all duration-500 group-hover:text-secondary group-hover:rotate-45" strokeWidth={2.5} />
+              </span>
+            </a>
+          </Button>
+          
+          <button
+            aria-label="Open menu"
+            className="lg:hidden p-2 text-primary"
+            onClick={() => setOpen((s) => !s)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {open && (
+        <div className="lg:hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-[60] flex flex-col p-10 animate-fade-in pointer-events-auto">
+          <button className="self-end p-4 text-white" onClick={() => setOpen(false)}>
+            <X size={32} />
+          </button>
+          <div className="flex flex-col gap-8 mt-12">
+            {NAV.map((n) => (
+              n.href.startsWith("/#") || n.href.startsWith("#") ? (
+                <a
+                  key={n.label}
+                  href={n.href}
+                  onClick={() => setOpen(false)}
+                  className="text-4xl font-serif text-white/80 hover:text-white"
+                >
+                  {n.label}
+                </a>
+              ) : (
+                <Link
+                  key={n.label}
+                  to={n.href}
+                  onClick={() => setOpen(false)}
+                  className="text-4xl font-serif text-white/80 hover:text-white"
+                >
+                  {n.label}
+                </Link>
+              )
             ))}
             <Button
               asChild
-              className="bg-primary hover:bg-primary-glow card-rounded mt-2 h-12 tracking-[0.15em] uppercase text-xs"
+              className="bg-white text-black hover:bg-white/90 rounded-full h-14 text-sm tracking-[0.18em] uppercase mt-8"
             >
               <a href="#admissions" onClick={() => setOpen(false)}>
-                Begin Admission
+                Apply Now
               </a>
             </Button>
           </div>

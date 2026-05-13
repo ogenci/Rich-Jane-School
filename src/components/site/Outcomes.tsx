@@ -28,7 +28,7 @@ const OUTCOMES = [
     value: 3,
     suffix: "",
     title: "Languages of Study",
-    body: "English, French and a Ghanaian language — equipping pupils for a connected, global future.",
+    body: "English, French and a Ghanaian language, equipping pupils for a connected, global future.",
   },
 ];
 
@@ -67,8 +67,7 @@ const OutcomeCard = ({ o, i, active }: { o: typeof OUTCOMES[number]; i: number; 
         <span className="text-accent">{o.suffix ?? ""}</span>
       </div>
       <h3 className="mt-5 font-serif text-xl text-primary">{o.title}</h3>
-      <span className="rule-grow my-4" />
-      <p className="text-sm text-muted-foreground leading-relaxed">{o.body}</p>
+      <p className="text-sm text-muted-foreground leading-relaxed mt-4">{o.body}</p>
     </div>
   );
 };
@@ -90,7 +89,7 @@ export const Outcomes = () => {
       <div className="container-prose">
         <div className="max-w-2xl mb-16 reveal">
           <p className="eyebrow mb-5">Outcomes That Speak</p>
-          <h2 className="font-serif text-4xl md:text-5xl text-primary leading-[1.1]">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-primary leading-[1.1]">
             Results parents trust. Futures children own.
           </h2>
           <p className="mt-6 text-muted-foreground leading-relaxed">

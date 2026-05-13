@@ -31,10 +31,10 @@ const Index = () => {
         <Accreditations />
         <Pillars />
         <About />
-        <Credo />
         <Stats />
-        <Outcomes />
         <Departments />
+        <Outcomes />
+        <Credo />
         <Facilities />
         <Safety />
         <VirtualLearning />

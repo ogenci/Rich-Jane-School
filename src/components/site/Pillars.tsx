@@ -26,43 +26,45 @@ const PILLARS = [
 
 export const Pillars = () => {
   return (
-    <section className="py-24 md:py-32 bg-background">
+    <section className="py-24 md:py-40 bg-white">
       <div className="container-prose">
+        <div className="max-w-3xl mb-20 reveal">
+          <p className="text-accent text-[0.7rem] tracking-[0.25em] uppercase font-bold mb-6">Our Foundation</p>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-primary leading-[1.05] tracking-tight">
+            Excellence built on three <br className="hidden md:block" /> unwavering pillars.
+          </h2>
+        </div>
+
         <div
-          className="grid md:grid-cols-3 gap-6 md:gap-7"
+          className="grid md:grid-cols-3 gap-8 md:gap-10"
           data-reveal-stagger="140"
         >
           {PILLARS.map((p) => (
             <article
               key={p.title}
-              className="group image-card image-card-ticks aspect-[4/5] reveal reveal-blur cursor-pointer"
+              className="group relative aspect-[4/5] overflow-hidden rounded-[10px] bg-primary reveal shadow-2xl"
             >
               <img
                 src={p.img}
                 alt={p.title}
-                className="image-card-img"
+                className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-110 transition-all duration-[2000ms]"
                 loading="lazy"
-                width={1024}
-                height={1280}
               />
-              <div className="image-card-overlay" />
+              
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent z-10" />
 
-              <div className="absolute top-5 left-5 z-[3] h-11 w-11 rounded-full border border-accent/60 backdrop-blur-md bg-primary/30 flex items-center justify-center transition-all duration-700 group-hover:bg-accent group-hover:border-accent">
+              <div className="absolute top-8 left-8 z-20 h-11 w-11 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-accent group-hover:border-accent transition-all duration-700">
                 <p.icon
-                  className="h-5 w-5 text-accent-soft transition-colors duration-700 group-hover:text-accent-foreground"
+                  className="h-5 w-5 text-white"
                   strokeWidth={1.5}
                 />
               </div>
 
-              <div className="image-card-content">
-                <h3 className="font-serif text-[1.7rem] leading-tight text-primary-foreground mb-2">
+              <div className="absolute inset-0 p-10 flex flex-col justify-end z-20">
+                <h3 className="font-serif text-2xl md:text-3xl text-white mb-4 leading-tight">
                   {p.title}
                 </h3>
-                <span className="block h-px w-10 bg-accent" />
-              </div>
-
-              <div className="image-card-reveal">
-                <p className="text-sm leading-relaxed text-primary-foreground/85 mt-3">
+                <p className="text-white/85 leading-relaxed text-sm">
                   {p.body}
                 </p>
               </div>

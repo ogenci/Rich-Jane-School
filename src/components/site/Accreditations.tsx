@@ -10,7 +10,7 @@ const BADGES = [
 
 export const Accreditations = () => {
   return (
-    <section className="py-14 bg-secondary/50 border-y border-border overflow-hidden">
+    <section className="py-14 bg-white border-y border-border overflow-hidden">
       <div className="container-prose">
         <p className="eyebrow justify-center inline-flex w-full mb-8 reveal">Recognised & Accredited</p>
         <div

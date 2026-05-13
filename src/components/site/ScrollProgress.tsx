@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /**
  * Thin gold scroll-progress indicator at the top of the viewport.
- * Uses requestAnimationFrame + scaleX transform — no React re-renders.
+ * Uses requestAnimationFrame + scaleX transform, no React re-renders.
  */
 export const ScrollProgress = () => {
   const ref = useRef<HTMLDivElement>(null);

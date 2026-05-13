@@ -1,106 +1,94 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Star, Trophy, Users, BookOpen, Heart } from "lucide-react";
 import hero from "@/assets/hero-campus.jpg";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const STATS = [
+  "20+ Years of Excellence",
+  "10:1 Student Teacher Ratio",
+  "100% BECE Distinction Rate",
+  "Premium International Curriculum",
+  "Holistic Character Development",
+  "State-of-the-Art ICT Lab",
+  "Secure & Serene Campus",
+];
 
 export const Hero = () => {
   return (
-    <section className="relative h-[92vh] min-h-[640px] w-full overflow-hidden">
+    <section className="relative h-screen min-h-[700px] w-full overflow-hidden flex flex-col bg-black">
+      {/* Cinematic Background */}
       <div className="absolute inset-0">
-        <motion.img
+        <img
           src={hero}
-          alt="Richjane Educational Complex campus at golden hour"
-          className="h-full w-full object-cover"
-          width={1920}
-          height={1280}
-          initial={{ scale: 1.18, filter: "blur(16px)" }}
-          animate={{ scale: 1.05, filter: "blur(0px)" }}
-          transition={{ duration: 2.4, ease }}
+          alt="School Campus"
+          className="w-full h-full object-cover opacity-80 scale-105"
         />
-        <motion.div
-          className="absolute inset-0 bg-gradient-hero"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.4, ease }}
-        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#001a33]/70 via-black/30 to-transparent" />
       </div>
 
-      <div className="relative z-10 h-full container-prose flex flex-col justify-end pb-24 md:pb-32">
-        <div className="max-w-3xl text-primary-foreground">
-          <motion.p
-            className="eyebrow !text-accent-soft mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.4, ease }}
-          >
-            Est. Greater Accra · Ghana
-          </motion.p>
+      <div className="relative flex-1 container-prose flex items-end pb-24">
+        <div className="w-full flex flex-col lg:flex-row items-end justify-between gap-12 lg:gap-24">
+          {/* Left Content */}
+          <div className="lg:w-3/4 text-center lg:text-left">
+            <motion.h1 
+              className="text-4xl md:text-6xl lg:text-[5.5rem] font-serif font-medium leading-[1.1] text-white mb-8 capitalize"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Where every child is known, <br className="hidden md:block" />
+              <span className="text-white">and every potential is nurtured.</span>
+            </motion.h1>
+            
+            <motion.p
+              className="text-lg text-white font-sans max-w-xl mx-auto lg:mx-0 leading-relaxed mb-0"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              RichJane Educational Complex provides a world-class foundation 
+              for academic success and character growth in Katamanso.
+            </motion.p>
+          </div>
 
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.02] mb-6">
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block"
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.1, delay: 0.55, ease }}
-              >
-                An education with character.
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block italic text-accent-soft"
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.1, delay: 0.75, ease }}
-              >
-                A future with purpose.
-              </motion.span>
-            </span>
-          </h1>
-
-          <motion.p
-            className="text-base md:text-lg text-primary-foreground/85 max-w-xl mb-10 leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.05, ease }}
-          >
-            From early years through Junior High, Richjane Educational Complex shapes confident,
-            curious and compassionate young minds in the heart of Katamanso.
-          </motion.p>
-
+          {/* Right CTA */}
           <motion.div
-            className="flex flex-wrap gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 1.2, ease }}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="flex flex-col items-center gap-6"
           >
-            <Button asChild className="shimmer bg-accent hover:bg-accent/90 text-accent-foreground rounded-none h-12 px-8 tracking-[0.18em] uppercase text-xs shadow-gold transition-transform duration-500 hover:-translate-y-0.5">
-              <a href="#admissions" data-magnetic="0.18">Begin Admission</a>
-            </Button>
-            <Button asChild variant="outline" className="bg-transparent border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground hover:text-primary rounded-none h-12 px-8 tracking-[0.18em] uppercase text-xs transition-transform duration-500 hover:-translate-y-0.5">
-              <a href="#academics" data-magnetic="0.15">Explore Academics</a>
+            <Button
+              asChild
+              className="group relative overflow-hidden bg-secondary hover:bg-secondary/90 text-white rounded-full h-12 pl-10 pr-2 py-2 text-[0.75rem] font-bold tracking-[0.15em] uppercase transition-all duration-500 hover:scale-105 hover:shadow-[0_0_50px_rgba(46,204,113,0.5)] shadow-xl"
+            >
+              <a href="#admissions" className="flex items-center gap-6">
+                Apply Now
+                <span className="h-9 w-9 rounded-full bg-white/20 flex items-center justify-center transition-all duration-500 group-hover:bg-white group-hover:scale-110">
+                  <ArrowUpRight className="h-4 w-5 text-white transition-all duration-500 group-hover:text-secondary group-hover:rotate-45" strokeWidth={2.5} />
+                </span>
+              </a>
             </Button>
           </motion.div>
         </div>
       </div>
 
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-primary-foreground/70 text-[0.65rem] tracking-[0.3em] uppercase flex flex-col items-center gap-2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.6, ease }}
-      >
-        <span>Discover</span>
-        <motion.span
-          className="block w-px bg-primary-foreground/40 origin-top"
-          initial={{ scaleY: 0, height: 40 }}
-          animate={{ scaleY: [0, 1, 1, 0] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 1.8 }}
-          style={{ height: 40 }}
-        />
-      </motion.div>
+      {/* Stats Marquee Animation */}
+      <div className="relative border-y border-white/10 bg-white/[0.04] backdrop-blur-md py-6 overflow-hidden">
+        <div className="marquee flex gap-12 items-center">
+          <div className="marquee-track flex gap-16 items-center">
+            {[...STATS, ...STATS].map((stat, i) => (
+              <div 
+                key={i} 
+                className="flex items-center gap-6 text-white text-[0.75rem] font-bold tracking-[0.25em] uppercase whitespace-nowrap"
+              >
+                <div className="h-2 w-2 rounded-full bg-secondary shadow-[0_0_10px_rgba(46,204,113,0.8)]" />
+                {stat}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

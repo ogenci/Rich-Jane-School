@@ -1,64 +1,47 @@
 import portrait from "@/assets/about-portrait.jpg";
 
-const VALUES = [
-  {
-    label: "Mission",
-    body: "To provide high-quality education and childcare in a safe, respectful and inclusive environment that builds a foundation for lifelong learning.",
-  },
-  {
-    label: "Vision",
-    body: "To raise well-rounded, confident and responsible individuals who aspire to their full potential — in a happy, supportive and equitable community.",
-  },
-  {
-    label: "Core Values",
-    body: "Excellence, discipline, faith and service — producing students prepared for the highest academic standards and the world of work.",
-  },
-];
-
 export const About = () => {
   return (
-    <section id="about" className="py-24 md:py-32 bg-secondary/40">
+    <section id="about" className="py-24 md:py-40 bg-primary text-white overflow-hidden">
       <div className="container-prose grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
         <div className="reveal reveal-left relative">
-          <div className="absolute -top-4 -left-4 right-8 bottom-8 border border-accent hidden md:block float-soft" />
-          <div className="img-zoom relative shadow-card">
+          <div className="relative rounded-[10px] overflow-hidden shadow-2xl border border-white/5">
             <img
               src={portrait}
-              alt="Headmistress of Richjane Educational Complex in the school library"
-              className="relative w-full h-[560px] object-cover"
+              alt="Mrs. Abigail Mensah, Principal"
+              className="w-full h-[700px] object-cover grayscale-[15%] hover:grayscale-0 hover:scale-105 transition-all duration-[2000ms]"
               loading="lazy"
-              width={1024}
-              height={1024}
             />
+            {/* Subtle Overlay to ensure clipping */}
+            <div className="absolute inset-0 border-[1px] border-white/10 rounded-[10px] pointer-events-none" />
           </div>
+          
+          {/* Decorative Corner Element */}
+          <div className="absolute -bottom-6 -right-6 h-32 w-32 bg-secondary/20 rounded-[10px] -z-10 blur-2xl" />
         </div>
 
         <div className="reveal reveal-right">
-          <p className="section-no mb-6">N° 01 — A Note of Welcome</p>
-          <h2 className="font-serif text-4xl md:text-5xl text-primary leading-[1.05] tracking-[-0.015em] mb-8">
-            Where every child is known, and every potential is nurtured.
+          <p className="text-secondary text-[0.7rem] tracking-[0.25em] uppercase font-bold mb-8">Principal's Message</p>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight mb-10">
+            A continuous journey <br /> of excellence.
           </h2>
-          <p className="dropcap text-foreground/85 leading-[1.75] mb-5 text-[1.02rem]">
-            We warmly welcome you to Richjane Educational Complex — a community of enthusiastic,
-            creative learners prepared to continue their intellectual, emotional and physical
-            development in an environment that values the whole child.
-          </p>
-          <p className="text-muted-foreground leading-relaxed mb-10">
-            Our pool of qualified, committed and oriented professionals brings wide experience to
-            the classroom. We are God-fearing, friendly and caring — and we believe the years your
-            child spends with us will be the most fulfilling of their early life.
-          </p>
+          
+          <div className="space-y-8 text-white/70 leading-[1.8] text-lg">
+            <blockquote className="border-l-2 border-secondary pl-8 py-2 mb-10 italic text-white/90 font-serif text-xl">
+              "We don't just teach children; we inspire the leaders, creators, and visionaries of tomorrow through a foundation built on character and academic rigor."
+            </blockquote>
 
-          <div
-            className="space-y-6 border-t border-border pt-8"
-            data-reveal-stagger="120"
-          >
-            {VALUES.map((v) => (
-              <div key={v.label} className="reveal grid grid-cols-[140px_1fr] gap-6">
-                <div className="text-[0.7rem] tracking-[0.25em] uppercase text-accent pt-1">{v.label}</div>
-                <p className="text-foreground/80 leading-relaxed">{v.body}</p>
-              </div>
-            ))}
+            <p>
+              I warmly welcome you to RichJane Educational Complex. Our community is built on the belief that every child possesses unique potential that deserves to be carefully nurtured in an environment of safety, faith, and intellectual challenge.
+            </p>
+            <p>
+              Our educators are more than just teachers; they are mentors committed to the holistic development of your child. We believe the years spent with us will be the most transformative of their lives.
+            </p>
+            
+            <div className="pt-10">
+              <div className="font-serif text-3xl text-secondary mb-2 italic">Mrs. Abigail Mensah</div>
+              <div className="text-[0.65rem] tracking-[0.3em] uppercase text-white/40 font-bold">Principal & Founder</div>
+            </div>
           </div>
         </div>
       </div>

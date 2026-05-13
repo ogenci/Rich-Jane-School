@@ -9,41 +9,52 @@
 */
 
 @layer base {
+  @media (pointer: fine) {
+    body, a, button {
+      cursor: none !important;
+    }
+  }
+  
   :root {
     /* Surfaces */
-    --background: 40 33% 95%;            /* warm ivory */
-    --foreground: 200 45% 10%;           /* midnight navy */
+    --background: 210 20% 98%;            /* very light blue-gray */
+    --foreground: 215 60% 15%;           /* deep navy */
 
-    --card: 40 40% 97%;
-    --card-foreground: 200 45% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 60% 15%;
 
-    --popover: 40 40% 97%;
-    --popover-foreground: 200 45% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 60% 15%;
 
     /* Brand */
-    --primary: 156 60% 14%;              /* deep forest green */
-    --primary-foreground: 40 33% 95%;
-    --primary-glow: 156 45% 22%;
+    --primary: 210 100% 33%;             /* rich blue from logo */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 210 100% 40%;
 
-    --secondary: 36 33% 86%;             /* soft sand */
-    --secondary-foreground: 200 45% 10%;
+    --secondary: 156 70% 40%;            /* fresh green from logo */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 36 25% 90%;
-    --muted-foreground: 200 15% 35%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 25% 45%;
 
-    --accent: 33 45% 50%;                /* antique gold */
-    --accent-foreground: 40 33% 97%;
-    --accent-soft: 33 50% 70%;
+    --accent: 180 45% 50%;                /* teal from screenshot button */
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 180 45% 85%;
 
-    --destructive: 0 70% 40%;
-    --destructive-foreground: 40 33% 97%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 36 22% 82%;
-    --input: 36 22% 82%;
-    --ring: 33 45% 50%;
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 180 45% 50%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
     --radius-card: 10px;
+
+    /* Screenshot Design Tokens */
+    --hero-bg: 215 60% 10%;              /* deep navy charcoal */
+    --hero-lime: 180 45% 50%;            /* teal instead of lime */
+    --hero-border: 180 45% 50% / 0.2;
 
     /* Gradients & shadows */
     --gradient-hero: linear-gradient(180deg, hsl(200 45% 8% / 0.65) 0%, hsl(156 60% 10% / 0.55) 60%, hsl(156 60% 10% / 0.85) 100%);
@@ -104,13 +115,6 @@
     @apply inline-flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-[0.25em] text-accent;
     font-family: var(--font-sans);
   }
-  .eyebrow::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: hsl(var(--accent));
-    display: inline-block;
-  }
 
   .gold-rule {
     width: 56px;
@@ -120,7 +124,7 @@
   }
 
   .container-prose {
-    @apply mx-auto w-full max-w-[1240px] px-6 md:px-10;
+    @apply mx-auto w-full max-w-[1368px] px-6 md:px-12;
   }
 
   /* ===== Reveal animation variants =====
@@ -319,23 +323,23 @@
     position: absolute;
     inset: auto 0 0 0;
     z-index: 2;
-    padding: 1.75rem;
+    padding: 2.25rem;
     color: hsl(var(--primary-foreground));
     transform: translateY(0);
     transition: transform 0.8s var(--transition-smooth);
   }
   .image-card:hover .image-card-content {
-    transform: translateY(-4px);
+    transform: translateY(-110px); /* Move title further up for taller cards */
   }
   /* Hover-revealed body */
   .image-card-reveal {
     position: absolute;
     inset: auto 0 0 0;
     z-index: 3;
-    padding: 0 1.75rem 1.75rem;
+    padding: 0 2.25rem 2.25rem;
     color: hsl(var(--primary-foreground) / 0.9);
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(30px);
     transition:
       opacity 0.7s var(--transition-smooth),
       transform 0.7s var(--transition-smooth);
@@ -396,13 +400,6 @@
     @apply inline-flex items-center gap-3 text-[0.65rem] tracking-[0.32em] uppercase text-accent font-medium;
     font-family: var(--font-sans);
   }
-  .section-no::after {
-    content: "";
-    width: 36px;
-    height: 1px;
-    background: hsl(var(--accent) / 0.6);
-    display: inline-block;
-  }
 
   /* Drop cap for editorial paragraphs */
   .dropcap::first-letter {
@@ -440,6 +437,48 @@
     gap: 4rem;
     animation: marquee 38s linear infinite;
     padding-right: 4rem;
+  }
+
+  /* Screenshot Header Shapes */
+  .header-tab {
+    @apply relative bg-[#0a0c0b] px-8 py-3;
+    border-bottom-left-radius: 1.5rem;
+    border-bottom-right-radius: 1.5rem;
+  }
+
+  .nav-pill {
+    @apply px-4 py-1.5 rounded-full transition-all duration-300 text-sm font-medium;
+  }
+  .nav-pill-active {
+    @apply bg-white/10 text-white;
+  }
+  .nav-pill-inactive {
+    @apply text-white/60 hover:text-white;
+  }
+
+  /* Concave corner effect */
+  .concave-left::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -2rem;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border-top-right-radius: 2rem;
+    box-shadow: 1rem 0 0 0 #0a0c0b;
+  }
+
+  .concave-right::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -2rem;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border-top-left-radius: 2rem;
+    box-shadow: -1rem 0 0 0 #0a0c0b;
   }
 
   /* Respect motion preferences */

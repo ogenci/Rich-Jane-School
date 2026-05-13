@@ -15,7 +15,7 @@ const DEPTS = [
     name: "Lower Primary",
     age: "Class 1 – 3",
     img: lower,
-    body: "Foundational literacy, numeracy and discovery — taught with patience, structure and warmth.",
+    body: "Foundational literacy, numeracy and discovery, taught with patience, structure and warmth.",
   },
   {
     name: "Upper Primary",
@@ -27,7 +27,7 @@ const DEPTS = [
     name: "Junior High",
     age: "JHS 1 – 3",
     img: jhs,
-    body: "Academic rigour and character — preparing students for senior secondary excellence and beyond.",
+    body: "Academic rigour and character, preparing students for senior secondary excellence and beyond.",
   },
 ];
 
@@ -36,8 +36,8 @@ export const Departments = () => {
     <section id="academics" className="py-24 md:py-32 bg-background">
       <div className="container-prose">
         <div className="max-w-2xl mb-16 reveal">
-          <p className="section-no mb-6">N° 02 — Academic Departments</p>
-          <h2 className="font-serif text-4xl md:text-5xl text-primary leading-[1.05] tracking-[-0.015em]">
+          <p className="section-no mb-6">Academic Departments</p>
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-primary leading-[1.05] tracking-[-0.015em]">
             A continuous journey of learning, from the very first day.
           </h2>
         </div>
@@ -49,7 +49,7 @@ export const Departments = () => {
           {DEPTS.map((d) => (
             <article
               key={d.name}
-              className="group image-card image-card-ticks aspect-[4/5] reveal reveal-blur cursor-pointer"
+              className="group image-card image-card-ticks aspect-[1/2] rounded-[10px] reveal reveal-blur cursor-pointer"
             >
               <img
                 src={d.img}

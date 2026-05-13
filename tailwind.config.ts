@@ -84,6 +84,14 @@ export default {
           "0%": { opacity: "0", transform: "translateY(24px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "reveal-up": {
+          "0%": { transform: "translateY(100%)" },
+          "100%": { transform: "translateY(0)" },
+        },
         "ken-burns": {
           "0%": { transform: "scale(1.05)" },
           "100%": { transform: "scale(1.15)" },
@@ -93,6 +101,8 @@ export default {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-up": "fade-up 1s cubic-bezier(0.22,1,0.36,1) both",
+        "fade-in": "fade-in 0.8s ease-out forwards",
+        "reveal-up": "reveal-up 0.8s cubic-bezier(0.22,1,0.36,1) forwards",
         "ken-burns": "ken-burns 18s ease-out forwards",
       },
     },
