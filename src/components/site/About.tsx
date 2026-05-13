@@ -9,7 +9,7 @@ export const About = () => {
             <img
               src={portrait}
               alt="Mrs. Abigail Mensah, Principal"
-              className="w-full h-[700px] object-cover grayscale-[15%] hover:grayscale-0 hover:scale-105 transition-all duration-[2000ms]"
+              className="w-full h-[300px] md:h-[700px] object-cover grayscale-[15%] hover:grayscale-0 hover:scale-105 transition-all duration-[2000ms]"
               loading="lazy"
             />
             {/* Subtle Overlay to ensure clipping */}

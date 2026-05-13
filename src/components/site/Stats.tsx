@@ -54,7 +54,7 @@ export const Stats = () => {
   return (
     <section className="py-20 bg-background border-y border-border">
       <div className="container-prose" ref={ref}>
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-border">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-12 lg:gap-y-0">
           {STATS.map((s) => (
             <Stat key={s.label} {...s} active={active} />
           ))}

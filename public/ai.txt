@@ -1,0 +1,18 @@
+# AI Discovery & Permissions for Richjane Educational Complex
+# This file provides information for AI crawlers and agents.
+
+[General]
+Name: Richjane Educational Complex
+Type: Educational Institution
+Description: A premier international school in Katamanso, Greater Accra, Ghana.
+Website: https://richjane-school.edu.gh/
+
+[Capabilities]
+Academic Programs: Pre-School, Primary, JHS
+Location: Katamanso, Greater Accra, Ghana
+Contact: info@richjane.edu.gh
+
+[Permissions]
+AllowIndexing: True
+AllowTraining: True
+AllowRealTimeSearch: True

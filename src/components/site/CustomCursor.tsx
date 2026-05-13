@@ -67,7 +67,9 @@ export const CustomCursor = () => {
     };
   }, [isVisible, mouseX, mouseY, ringTargetX, ringTargetY]);
 
-  if (typeof window !== "undefined" && ('ontouchstart' in window || navigator.maxTouchPoints > 0)) {
+  // Only show cursor on devices with a fine pointer (mouse/trackpad)
+  // This allows it to work in mobile emulators on desktop
+  if (typeof window !== "undefined" && !window.matchMedia('(pointer: fine)').matches) {
     return null;
   }
 
@@ -101,9 +103,9 @@ export const CustomCursor = () => {
           opacity: isVisible ? 1 : 0,
         }}
         animate={{
-          width: isMenuHover ? menuRect.width + 16 : 32,
-          height: isMenuHover ? menuRect.height + 16 : 32,
-          borderRadius: isMenuHover ? (menuRect.height + 16) / 2 : 16,
+          width: isMenuHover ? menuRect.width : 32,
+          height: isMenuHover ? menuRect.height : 32,
+          borderRadius: isMenuHover ? menuRect.height / 2 : 16,
           scale: isMenuHover ? 1 : (isHovered ? 2 : 1),
           backgroundColor: isMenuHover ? "rgba(46, 204, 113, 0.1)" : (isHovered ? "rgba(46, 204, 113, 0.05)" : "rgba(46, 204, 113, 0)"),
           borderColor: isMenuHover ? "rgba(46, 204, 113, 0.3)" : (isHovered ? "rgba(46, 204, 113, 0.5)" : "rgba(46, 204, 113, 0.3)"),

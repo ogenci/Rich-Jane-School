@@ -27,7 +27,7 @@ export const Hero = () => {
       </div>
 
       <div className="relative flex-1 container-prose flex items-end pb-24">
-        <div className="w-full flex flex-col lg:flex-row items-end justify-between gap-12 lg:gap-24">
+        <div className="w-full flex flex-col lg:flex-row items-center lg:items-end justify-between gap-12 lg:gap-24">
           {/* Left Content */}
           <div className="lg:w-3/4 text-center lg:text-left">
             <motion.h1 

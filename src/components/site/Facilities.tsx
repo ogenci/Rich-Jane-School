@@ -46,9 +46,9 @@ export const Facilities = () => {
             return (
               <div
                 key={r.title}
-                className="sticky group relative aspect-[16/10] md:aspect-[16/7] overflow-hidden rounded-[10px] bg-black reveal shadow-2xl transition-transform duration-700"
+                className="md:sticky group relative aspect-[16/10] md:aspect-[16/7] overflow-hidden rounded-[10px] bg-black reveal shadow-2xl transition-transform duration-700"
                 style={{ 
-                  top: `${100 + i * 20}px`,
+                  top: `calc(80px + ${i * 20}px)`,
                   transitionDelay: `${i * 120}ms`,
                   zIndex: i + 10
                 }}

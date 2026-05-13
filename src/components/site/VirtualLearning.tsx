@@ -40,7 +40,7 @@ export const VirtualLearning = () => {
           {TILES.map((t, i) => (
             <div
               key={t.title}
-              className="group relative aspect-[4/6] overflow-hidden rounded-[10px] bg-[#001a33] reveal shadow-2xl transition-all duration-700 hover:-translate-y-2"
+              className="group relative aspect-[4/5] md:aspect-[4/6] overflow-hidden rounded-[10px] bg-[#001a33] reveal shadow-2xl transition-all duration-700 hover:-translate-y-2"
               style={{ transitionDelay: `${i * 120}ms` }}
             >
               {/* Cinematic Image Background */}
